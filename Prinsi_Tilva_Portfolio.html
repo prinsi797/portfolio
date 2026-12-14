@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Prinsi Tilva — Full-Stack Developer specializing in Laravel, Node.js, React Native, and Shopify." />
+  <title>Prinsi Tilva | Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220; --panel: #111c2e; --panel2: #142238; --text: #edf4ff;
+      --muted: #9aabc2; --line: rgba(190,210,240,.13); --accent: #63d5c3;
+      --accent2: #8ca8ff; --white: #fff; --shadow: 0 22px 60px rgba(0,0,0,.24);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: "DM Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 44px)); margin: auto; }
+    .nav-wrap { position: fixed; inset: 0 0 auto; z-index: 20; background: rgba(11,18,32,.82); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font: 700 1.15rem "Space Grotesk"; letter-spacing: -.5px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 29px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { border: 1px solid rgba(99,213,195,.5); padding: 9px 16px; border-radius: 999px; color: var(--accent)!important; }
+    .menu-btn { display: none; background: transparent; border: 0; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+    .hero { min-height: 760px; display: flex; align-items: center; padding: 145px 0 90px; position: relative; overflow: hidden; }
+    .hero:before { content:""; position:absolute; width:560px; height:560px; border-radius:50%; right:-140px; top:70px; background: radial-gradient(circle, rgba(99,213,195,.14), transparent 68%); pointer-events:none; }
+    .hero-grid { display:grid; grid-template-columns: 1.25fr .75fr; gap:65px; align-items:center; position:relative; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:2.5px; font-size:.76rem; font-weight:700; display:flex; gap:10px; align-items:center; }
+    .eyebrow:before { content:""; width:28px; height:1px; background:var(--accent); }
+    h1,h2,h3 { font-family:"Space Grotesk",sans-serif; line-height:1.12; }
+    h1 { font-size:clamp(3rem,6vw,5.4rem); letter-spacing:-3px; margin:22px 0 18px; }
+    h1 span { color:var(--accent); }
+    .hero p { max-width:620px; color:var(--muted); font-size:1.08rem; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:32px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 21px; border-radius:9px; font-weight:700; font-size:.92rem; transition:.2s; border:1px solid transparent; }
+    .btn-primary { background:var(--accent); color:#07151a; }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 12px 28px rgba(99,213,195,.2); }
+    .btn-outline { border-color:var(--line); color:var(--text); }
+    .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+    .hero-card { background:linear-gradient(145deg,rgba(20,34,56,.95),rgba(15,26,43,.8)); border:1px solid var(--line); border-radius:24px; padding:30px; box-shadow:var(--shadow); transform:rotate(2deg); }
+    .avatar { width:76px; height:76px; border-radius:20px; display:grid; place-items:center; font:700 2rem "Space Grotesk"; color:#07151a; background:linear-gradient(135deg,var(--accent),#9ce8dc); margin-bottom:22px; }
+    .hero-card h3 { font-size:1.35rem; margin-bottom:6px; }
+    .hero-card .role { color:var(--accent); font-size:.9rem; margin-bottom:24px; }
+    .quick-stat { display:flex; justify-content:space-between; padding:14px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    .quick-stat strong { color:var(--text); }
+    section { padding:94px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:38px; }
+    .section-kicker { color:var(--accent); font-size:.76rem; text-transform:uppercase; letter-spacing:2px; font-weight:700; margin-bottom:12px; }
+    h2 { font-size:clamp(2rem,4vw,3.1rem); letter-spacing:-1.4px; }
+    .section-head p { max-width:430px; color:var(--muted); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:17px; padding:28px; }
+    .panel p { color:var(--muted); }
+    .about-note { display:flex; gap:16px; align-items:flex-start; margin-top:22px; }
+    .icon-box { flex:0 0 42px; height:42px; border-radius:12px; display:grid; place-items:center; color:var(--accent); background:rgba(99,213,195,.1); font-size:1.15rem; }
+    .about-note strong { display:block; margin-bottom:3px; }
+    .about-note span { color:var(--muted); font-size:.9rem; }
+    .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .skill-card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:21px; }
+    .skill-card h3 { font-size:1.03rem; margin-bottom:12px; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag { color:#c7d5e9; background:var(--panel2); border:1px solid var(--line); padding:6px 10px; border-radius:7px; font-size:.8rem; }
+    .timeline { position:relative; margin-left:8px; }
+    .timeline:before { content:""; position:absolute; left:7px; top:8px; bottom:12px; width:1px; background:var(--line); }
+    .job { position:relative; padding:0 0 30px 37px; }
+    .job:before { content:""; position:absolute; left:1px; top:6px; width:13px; height:13px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 5px rgba(99,213,195,.1); }
+    .job-top { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; margin-bottom:8px; }
+    .job h3 { font-size:1.2rem; }
+    .job time { color:var(--accent); font-size:.86rem; }
+    .job .place { color:var(--muted); font-size:.9rem; margin-bottom:10px; }
+    .job ul { padding-left:18px; color:var(--muted); }
+    .job li { margin:4px 0; }
+    .projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .project { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:23px; min-height:190px; display:flex; flex-direction:column; transition:.22s; }
+    .project:hover { transform:translateY(-5px); border-color:rgba(99,213,195,.55); }
+    .project-number { color:var(--accent); font:600 .8rem "Space Grotesk"; margin-bottom:23px; }
+    .project h3 { font-size:1.14rem; margin-bottom:9px; }
+    .project p { color:var(--muted); font-size:.88rem; }
+    .project a { color:var(--accent); font-size:.86rem; font-weight:700; margin-top:auto; padding-top:18px; }
+    .education-card { display:flex; justify-content:space-between; gap:20px; align-items:center; }
+    .education-card h3 { font-size:1.15rem; margin-bottom:6px; }
+    .education-card p,.education-card time { color:var(--muted); font-size:.92rem; }
+    .contact-box { background:linear-gradient(130deg,#142b3b,#142238 65%,#182744); border:1px solid rgba(99,213,195,.22); border-radius:22px; padding:48px; display:grid; grid-template-columns:1fr auto; gap:25px; align-items:center; }
+    .contact-box p { color:var(--muted); max-width:550px; margin-top:13px; }
+    .contact-links { display:flex; flex-direction:column; gap:12px; color:var(--text); font-size:.92rem; }
+    .contact-links a:hover { color:var(--accent); }
+    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); font-size:.85rem; }
+    footer .container { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    @media(max-width:850px) {
+      .hero-grid { grid-template-columns:1fr; gap:38px; }
+      .hero-card { max-width:430px; transform:none; }
+      .skills-grid { grid-template-columns:repeat(2,1fr); }
+      .projects-grid { grid-template-columns:repeat(2,1fr); }
+      .contact-box { grid-template-columns:1fr; }
+    }
+    @media(max-width:620px) {
+      .container { width:min(100% - 32px,1120px); }
+      nav { height:68px; }
+      .menu-btn { display:block; }
+      .nav-links { display:none; position:absolute; top:68px; left:0; right:0; padding:18px 22px 22px; background:#0e192a; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:17px; }
+      .nav-links.open { display:flex; }
+      .hero { min-height:auto; padding:125px 0 70px; }
+      h1 { letter-spacing:-2px; }
+      section { padding:70px 0; }
+      .section-head { display:block; }
+      .section-head p { margin-top:14px; }
+      .about-grid,.skills-grid,.projects-grid { grid-template-columns:1fr; }
+      .panel { padding:22px; }
+      .contact-box { padding:28px 22px; }
+      .education-card { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home">PRINSI<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+        <a href="#projects">Projects</a><a href="#education">Education</a><a class="nav-cta" href="#contact">Let's Talk</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Full-Stack Developer</div>
+          <h1>Building digital<br><span>experiences</span> that work.</h1>
+          <p>Hi, I'm Prinsi Tilva — a Full-Stack Developer with 4+ years of experience building web applications, mobile apps, REST APIs, and e-commerce solutions.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore My Work <span>↗</span></a>
+            <a class="btn btn-outline" href="mailto:tilvaprinsi123@gmail.com">Contact Me</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="avatar">PT</div>
+          <h3>Prinsi Tilva</h3>
+          <div class="role">Full-Stack Developer</div>
+          <div class="quick-stat"><span>Experience</span><strong>4+ Years</strong></div>
+          <div class="quick-stat"><span>Core Stack</span><strong>Laravel · Node.js</strong></div>
+          <div class="quick-stat"><span>Mobile</span><strong>React Native · Expo</strong></div>
+          <div class="quick-stat"><span>Location</span><strong>Surat, Gujarat</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">A little about me</div><h2>Turning ideas into<br>reliable products.</h2></div>
+          <p>I enjoy solving practical problems with thoughtful engineering, clean code, and user-friendly design.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I'm a Full-Stack Developer experienced in developing and maintaining scalable web and mobile applications. My work spans backend development, frontend interfaces, API integrations, and Shopify customization. I focus on understanding requirements and translating them into dependable digital solutions.</p>
+            <div class="about-note"><div class="icon-box">✦</div><div><strong>End-to-end development</strong><span>From backend architecture and REST APIs to responsive interfaces and mobile experiences.</span></div></div>
+            <div class="about-note"><div class="icon-box">⌘</div><div><strong>Continuous learning</strong><span>Exploring technologies and improving solutions to meet evolving project needs.</span></div></div>
+          </div>
+          <div class="panel">
+            <div class="about-note"><div class="icon-box">01</div><div><strong>Backend & APIs</strong><span>Laravel, PHP, Node.js, Express.js, REST API development.</span></div></div>
+            <div class="about-note"><div class="icon-box">02</div><div><strong>Web & E-commerce</strong><span>Modern web interfaces and customized Shopify storefronts.</span></div></div>
+            <div class="about-note"><div class="icon-box">03</div><div><strong>Mobile Applications</strong><span>React Native and Expo application development.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head"><div><div class="section-kicker">What I work with</div><h2>Technical skills</h2></div><p>A practical toolkit for building complete web and mobile solutions.</p></div>
+        <div class="skills-grid">
+          <div class="skill-card"><h3>Backend Development</h3><div class="tags"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span></div></div>
+          <div class="skill-card"><h3>Frontend Development</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">React.js</span><span class="tag">Vue.js</span><span class="tag">Tailwind CSS</span></div></div>
+          <div class="skill-card"><h3>Mobile Development</h3><div class="tags"><span class="tag">React Native</span><span class="tag">Expo</span></div></div>
+          <div class="skill-card"><h3>Databases</h3><div class="tags"><span class="tag">MySQL</span><span class="tag">MongoDB</span></div></div>
+          <div class="skill-card"><h3>E-commerce</h3><div class="tags"><span class="tag">Shopify</span><span class="tag">Shopify Liquid</span></div></div>
+          <div class="skill-card"><h3>Additional Strengths</h3><div class="tags"><span class="tag">API Integration</span><span class="tag">Admin Panels</span><span class="tag">Performance Optimization</span><span class="tag">Responsive UI</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head"><div><div class="section-kicker">Career journey</div><h2>Work experience</h2></div><p>Professional experience delivering web, mobile, and e-commerce projects.</p></div>
+        <div class="panel">
+          <div class="timeline">
+            <article class="job">
+              <div class="job-top"><h3>Hevin Technoweb LLP</h3><time>Jan 2025 – Present</time></div>
+              <div class="place">Surat, Gujarat · Full-Stack Developer</div>
+              <ul><li>Develop and maintain scalable web and mobile applications using Laravel, Node.js, Shopify, and React Native.</li><li>Build REST APIs and backend modules, and customize Shopify stores, themes, and app functionality.</li><li>Collaborate with cross-functional teams to deliver quality solutions on time.</li></ul>
+            </article>
+            <article class="job">
+              <div class="job-top"><h3>Kryzetech</h3><time>Apr 2023 – Jan 2025</time></div>
+              <div class="place">Surat, Gujarat · Developer</div>
+              <ul><li>Developed and maintained web applications using PHP, Laravel, React.js, and Node.js.</li><li>Worked with clients to understand requirements and deliver tailored features.</li><li>Contributed to code quality, performance optimization, and project delivery.</li></ul>
+            </article>
+            <article class="job">
+              <div class="job-top"><h3>EncodeWork System</h3><time>Apr 2022 – Mar 2023</time></div>
+              <div class="place">Surat, Gujarat · PHP / Laravel Developer</div>
+              <ul><li>Developed and maintained web applications using PHP and Laravel.</li><li>Gathered client requirements and implemented technical solutions.</li><li>Supported code quality, application performance, and project improvements.</li></ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head"><div><div class="section-kicker">Selected work</div><h2>Projects</h2></div><p>A selection of web, mobile, and e-commerce projects I've worked on.</p></div>
+        <div class="projects-grid">
+          <article class="project"><div class="project-number">01 / WEB</div><h3>Couponcode</h3><p>Coupon validity, automatic application, status notifications, and backend validation.</p></article>
+          <article class="project"><div class="project-number">02 / WEB</div><h3>GyanBook</h3><p>Category- and tag-based content organization with filtering and search.</p></article>
+          <article class="project"><div class="project-number">03 / PAYMENTS</div><h3>WholeText</h3><p>Payment gateway integration with Razorpay and Paytm.</p></article>
+          <article class="project"><div class="project-number">04 / MOBILE</div><h3>Hundred App</h3><p>Fitness tracking application with workout records, REST APIs, and an admin panel.</p></article>
+          <article class="project"><div class="project-number">05 / WEB + MOBILE</div><h3>PartitionWala</h3><p>Dubai shared-accommodation platform with property listings, rental flows, and Google Login.</p></article>
+          <article class="project"><div class="project-number">06 / WEB</div><h3>Sales Lead Management</h3><p>Admin and employee panels for lead tracking, task assignment, and target management.</p></article>
+          <article class="project"><div class="project-number">07 / IOS APP</div><h3>Giveaway Picker App</h3><p>React Native and Expo app for Instagram giveaway comments and winner selection.</p><a href="https://apps.apple.com/us/app/comment-picker/id6754905789" target="_blank" rel="noopener">View on App Store ↗</a></article>
+          <article class="project"><div class="project-number">08 / E-COMMERCE</div><h3>Rudrara Shopify Store</h3><p>Customized Shopify storefront, Liquid theme sections, PayPal setup, and store management.</p><a href="https://rudrara.com" target="_blank" rel="noopener">Visit Website ↗</a></article>
+          <article class="project"><div class="project-number">09 / REAL-TIME APP</div><h3>Real-Time Chat Application</h3><p>React.js and Node.js chat app using Socket.IO for live messaging and status updates.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head"><div><div class="section-kicker">Academic background</div><h2>Education</h2></div></div>
+        <div class="panel education-card">
+          <div><h3>Bachelor of Computer Applications (BCA)</h3><p>Shree Uttar Gujarat BBA & BCA College, Surat</p></div>
+          <time>2019 – 2022</time>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div><div class="section-kicker">Have a project in mind?</div><h2>Let's build something<br>great together.</h2><p>I'm open to discussing development opportunities, collaborations, and interesting projects. Feel free to get in touch.</p><div style="margin-top:24px"><a class="btn btn-primary" href="mailto:tilvaprinsi123@gmail.com">Send an Email ↗</a></div></div>
+          <div class="contact-links">
+            <a href="mailto:tilvaprinsi123@gmail.com">✉ &nbsp; tilvaprinsi123@gmail.com</a>
+            <a href="tel:+917041134556">☎ &nbsp; +91 70411 34556</a>
+            <span>⌖ &nbsp; Surat, Gujarat, India</span>
+            <span>◎ &nbsp; English · Hindi · Gujarati</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container"><span>© <span id="year"></span> Prinsi Tilva. All rights reserved.</span><span>Designed & built with care.</span></div></footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
